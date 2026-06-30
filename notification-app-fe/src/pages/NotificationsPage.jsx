@@ -16,84 +16,64 @@ import { NotificationFilter } from "../components/NotificationFilter";
 import { useNotifications } from "../hooks/useNotifications";
 
 export function NotificationsPage() {
-  const [filter, setFilter] = useState("all");
+  const [filter, setFilter] = useState("All");
   const [page, setPage] = useState(1);
 
-  const { notifications, totalPages, loading, error } =
-    useNotifications(filter, page);
-
-  const unreadCount = notifications.filter((n) => !n.isRead).length;
+  const {
+    notifications,
+    totalPages,
+    loading,
+    error,
+  } = useNotifications(filter, page);
 
   const handleFilterChange = (newFilter) => {
     setFilter(newFilter);
     setPage(1);
   };
 
-  const handlePageChange = (_, newPage) => {
-    setPage(newPage);
-  };
-
   return (
-    <Box sx={{ maxWidth: 720, mx: "auto", px: 2, py: 4 }}>
-      <Stack direction="row" alignItems="center" spacing={1.5} mb={3}>
-        <Badge badgeContent={unreadCount} color="primary" max={99}>
-          <NotificationsIcon sx={{ fontSize: 28 }} />
+    <Box sx={{ maxWidth: 700, mx: "auto", mt: 4 }}>
+      <Stack direction="row" spacing={2} mb={2}>
+        <Badge badgeContent={notifications.length} color="primary">
+          <NotificationsIcon />
         </Badge>
 
-        <Typography variant="h5" fontWeight={700}>
+        <Typography variant="h4">
           Notifications
         </Typography>
       </Stack>
 
       <Divider sx={{ mb: 3 }} />
 
-      <Box sx={{ mb: 3 }}>
-        <NotificationFilter
-          value={filter}
-          onChange={handleFilterChange}
-        />
-      </Box>
+      <NotificationFilter
+        value={filter}
+        onChange={handleFilterChange}
+      />
 
-      {loading && (
-        <Box display="flex" justifyContent="center" py={6}>
-          <CircularProgress />
-        </Box>
-      )}
+      <Box mt={3}>
+        {loading && <CircularProgress />}
 
-      {!loading && error && (
-        <Alert severity="error">
-          Failed to load notifications: {error}
-        </Alert>
-      )}
+        {!loading && error && (
+          <Alert severity="error">{error}</Alert>
+        )}
 
-      {!loading && !error && notifications.length === 0 && (
-        <Alert severity="info">
-          No notifications found.
-        </Alert>
-      )}
-
-      {!loading && !error && notifications.length > 0 && (
-        <Stack spacing={1.5}>
-          {notifications.map((notification) => (
+        {!loading &&
+          !error &&
+          notifications.map((item) => (
             <NotificationCard
-              key={notification.id}
-              notification={notification}
+              key={item.ID}
+              notification={item}
             />
           ))}
-        </Stack>
-      )}
+      </Box>
 
-      {!loading && totalPages > 1 && (
-        <Box display="flex" justifyContent="center" mt={4}>
-          <Pagination
-            count={totalPages}
-            page={page}
-            onChange={handlePageChange}
-            color="primary"
-            shape="rounded"
-          />
-        </Box>
-      )}
+      <Box display="flex" justifyContent="center" mt={3}>
+        <Pagination
+          count={totalPages}
+          page={page}
+          onChange={(e, value) => setPage(value)}
+        />
+      </Box>
     </Box>
   );
 }

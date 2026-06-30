@@ -1,11 +1,8 @@
-import React from 'react'
-import { NotificationFilter } from './components/NotificationFilter'
-const App = () => {
-  return (
-    <div>
-      <NotificationFilter/>
-    </div>
-  )
+import React from "react";
+import { NotificationsPage } from "./pages/NotificationsPage";
+
+function App() {
+  return <NotificationsPage />;
 }
 
-export default App
+export default App;

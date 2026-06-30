@@ -1,40 +1,28 @@
 import {
   Card,
   CardContent,
-  Typography,
   Chip,
+  Typography,
   Stack,
 } from "@mui/material";
 
 export function NotificationCard({ notification }) {
   return (
-    <Card>
+    <Card sx={{ mb: 2 }}>
       <CardContent>
         <Stack
           direction="row"
           justifyContent="space-between"
-          mb={1}
         >
           <Typography variant="h6">
-            {notification.type}
+            {notification.Message}
           </Typography>
 
-          <Chip
-            label={notification.type}
-            color="primary"
-            size="small"
-          />
+          <Chip label={notification.Type} />
         </Stack>
 
-        <Typography>
-          {notification.message}
-        </Typography>
-
-        <Typography
-          variant="caption"
-          color="text.secondary"
-        >
-          {notification.timestamp}
+        <Typography mt={1}>
+          {notification.Timestamp}
         </Typography>
       </CardContent>
     </Card>
